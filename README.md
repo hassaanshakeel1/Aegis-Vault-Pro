@@ -1,73 +1,42 @@
-🛡️ Aegis Vault Pro | Quantum-Grade Password Manager
+# Aegis Vault Pro
 
-Aegis Vault Pro is a high-security credential management system engineered for local privacy and maximum protection.
+An offline password manager for the desktop, written in Python with CustomTkinter.
 
-Developed by Hassaan Shakeel,
+![Aegis Vault Pro](visualLook_password_Manager.png)
 
-this tool utilizes a "Neon Abyss" professional theme and industry-standard encryption protocols to ensure your sensitive data remains inaccessible to unauthorized parties.
+## What it does
 
-🖥️ Dashboard Preview
+- Stores your logins in one encrypted file on your own computer. Nothing is sent over the network.
+- Derives the key from your master password with PBKDF2-HMAC-SHA256, 600,000 iterations and a random salt.
+- Encrypts with [Fernet](https://cryptography.io/en/latest/fernet/) (AES-128 in CBC mode with HMAC-SHA256), so a changed file is rejected.
+- Generates random passwords of 20 or 24 characters with Python's `secrets` module.
+- Counts passwords shorter than 12 characters and shows a simple health score.
+- Clears a copied password from the clipboard after 30 seconds.
 
-![Aegis Vault Pro Dashboard](visualLook_password_Manager.png)
+## Run it
 
-🚀 Key Features
-🔒 Quantum Core Encryption: Implements AES-256 encryption via the Fernet (cryptography) protocol.
+Needs Python 3.9 or later.
 
-🔑 PBKDF2 Key Derivation: Utilizes SHA-256 with 600,000 iterations to derive secure keys from your master password.
-
-🎨 Pro UI/UX: A sleek "Neon Abyss" dark-mode interface built with CustomTkinter.
-
-🎲 Entropy Generator: A built-in cryptographically secure password generator using Python’s secrets module.
-
-📊 Security Analytics: A live dashboard featuring animated counters for vault health and password strength.
-
-🛡️ Dependency Enforcer: Built-in boot sequence that automatically detects and installs missing modules like cryptography and customtkinter.
-
-⚙️ System Architecture
-The system operates on a zero-knowledge architecture:
-
-Master Key: Your password is never stored; it is used only to derive the decryption key in memory.
-
-Local Storage: All data is compressed (zlib) and stored in an encrypted .vault file locally on your machine.
-
-Auto-Lock: The vault includes a manual lock feature to clear sensitive data from memory instantly.
-
-🛠️ Installation & Setup
-Prerequisites
-Python 3.9+ is recommended for optimal performance.
-
-Quick Start
-
-Bash
-
-# Clone the repository
+```bash
 git clone https://github.com/hassaanshakeel1/Aegis-Vault-Pro.git
-
-# Navigate to the project directory
 cd Aegis-Vault-Pro
-
-# Run the application (Enforcer will handle dependencies)
+pip install -r requirement.txt
 python "Password manager.py"
+```
 
-💻 Usage Guide
+If a package is missing, the program installs it with `pip` at the start.
 
-Initialization: On first launch, create a strong Master Key. This is the only way to access your vault.
+## Limits
 
-Adding Credentials: Use the "Add Credential" button to store service names, usernames, and passwords.
+- This is a learning project. It has had no independent security review, so do not use it as your only password store.
+- The program's own screen says "AES-256". That label is wrong: Fernet uses AES-128.
+- A lost master password cannot be recovered. Keep a backup of `aegis_secure.vault`.
+- There is no automatic lock. Locking removes the data from the program, but Python cannot guarantee that the memory is wiped.
 
-Generator: Use the "Entropy Generator" for 24-character secure passwords.
+## Author
 
-Security Score: Monitor your "Vault Health Score" on the dashboard to identify weak passwords.
+**Hassaan Shakeel**, BS Cyber Security, Air University, Multan Campus. [GitHub](https://github.com/hassaanshakeel1) | [LinkedIn](https://www.linkedin.com/in/hyehassaan)
 
-⚠️ Security Disclaimer
+## Licence
 
-[!IMPORTANT]
-
-This tool uses heavy encryption. If you lose your Master Key, your data cannot be recovered. Always keep a backup of your master key in a physical, secure location. This software is for educational and personal use; use at your own risk.
-
-👤 Author
-Lead Architect: Hassaan Shakeel
-
-Project: Aegis Vault Pro Security Systems
-
-License: Distributed under the MIT License.
+[MIT](LICENSE)
