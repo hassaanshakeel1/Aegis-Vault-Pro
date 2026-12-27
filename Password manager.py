@@ -68,7 +68,7 @@ ctk.set_default_color_theme("dark-blue")
 
 
 # ==========================================
-# 3. BACKEND: QUANTUM CORE ENCRYPTION
+# 3. BACKEND: VAULT ENCRYPTION (FERNET: AES-128-CBC + HMAC-SHA256)
 # ==========================================
 class QuantumCore:
     def __init__(self, filepath="aegis_secure.vault"):
@@ -311,7 +311,7 @@ class AegisApp(ctk.CTk):
         self.create_stat_card(grid, "Total Credentials", total_items, "📦", THEME["accent"])
         self.create_stat_card(grid, "Weak Passwords", weak_items, "⚠️",
                               THEME["danger"] if weak_items > 0 else THEME["success"])
-        self.create_stat_card(grid, "Protocol", "AES-256", "🛡️", THEME["success"], is_text=True)
+        self.create_stat_card(grid, "Protocol", "AES-128", "🛡️", THEME["success"], is_text=True)
 
         ctk.CTkLabel(self.content_area, text="Vault Health Score", font=("Segoe UI", 20, "bold")).pack(anchor="w",
                                                                                                        pady=(40, 15))

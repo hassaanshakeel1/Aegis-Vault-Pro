@@ -29,7 +29,7 @@ If a package is missing, the program installs it with `pip` at the start.
 ## Limits
 
 - This is a learning project. It has had no independent security review, so do not use it as your only password store.
-- The program's own screen says "AES-256". That label is wrong: Fernet uses AES-128.
+- The picture above is from an older version and says "AES-256". Fernet uses AES-128, and the program now shows that.
 - A lost master password cannot be recovered. Keep a backup of `aegis_secure.vault`.
 - There is no automatic lock. Locking removes the data from the program, but Python cannot guarantee that the memory is wiped.
 
